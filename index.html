@@ -53,6 +53,375 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:720px){.layout{grid-template-columns:1fr}.wrap{padding:12px}.moneybar{align-items:flex-start}.action{align-items:flex-start;flex-wrap:wrap}.action button{padding:9px 11px}}
 </style>
 </head>
+
+<script>
+/* BUSINESS EMPIRE — COMPTES ET SAUVEGARDES CLOUD */
+
+const BE_SUPABASE_URL = 'https://kolqodsbkezaogjiczzy.supabase.co';
+const BE_SUPABASE_KEY = 'sb_publishable_c8_6VC5L6NCmIWSGsaYvuA_meeSam7d';
+
+let beClient = null;
+let beUser = null;
+let bePseudo = '';
+let beCloudTimer = null;
+let beSyncing = false;
+
+function beCreateInterface() {
+  const section = document.createElement('section');
+  section.id = 'beAuth';
+  section.innerHTML = `
+    <div class="card" style="max-width:520px;margin:35px auto">
+      <h2>🌐 BUSINESS EMPIRE — Compte en ligne</h2>
+      <p class="muted">Connecte-toi pour retrouver tes entreprises sur tes appareils.</p>
+
+      <div class="field">
+        <label>Ton pseudo</label>
+        <input id="bePseudo" maxlength="20" placeholder="TonPseudo" autocomplete="username">
+      </div>
+
+      <div class="field">
+        <label>Ton mot de passe</label>
+        <input id="bePassword" type="password" placeholder="8 caractères minimum" autocomplete="current-password">
+      </div>
+
+      <button id="beLogin" style="width:100%">Se connecter</button>
+      <button id="beRegister" class="secondary" style="width:100%;margin-top:9px">Créer un compte</button>
+
+      <p id="beMessage" class="muted" aria-live="polite"></p>
+      <p class="muted" style="font-size:12px">
+        Utilise un pseudo de 3 à 20 caractères : lettres, chiffres et underscores.
+        Le mot de passe est géré par Supabase et n'est pas enregistré dans ton jeu.
+        Avec cette méthode sans e-mail, la récupération du mot de passe n'est pas disponible.
+      </p>
+    </div>
+  `;
+
+  document.querySelector('.wrap').insertBefore(
+    section,
+    document.getElementById('home')
+  );
+
+  const account = document.createElement('div');
+  account.id = 'beAccount';
+  account.className = 'card hidden';
+  account.style.margin = '12px 0';
+  account.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span>👤 Connecté : <b id="beAccountName"></b></span>
+      <button class="secondary" onclick="beLogout()">Déconnexion</button>
+    </div>
+    <p id="beSyncStatus" class="muted" style="margin-bottom:0">Synchronisation activée.</p>
+  `;
+
+  document.querySelector('.wrap').insertBefore(
+    account,
+    document.getElementById('home')
+  );
+
+  $('beLogin').addEventListener('click', () => beAuthenticate(false));
+  $('beRegister').addEventListener('click', () => beAuthenticate(true));
+
+  $('bePassword').addEventListener('keydown', e => {
+    if (e.key === 'Enter') beAuthenticate(false);
+  });
+}
+
+function beMessage(message, error = false) {
+  const el = $('beMessage');
+  if (!el) return;
+  el.textContent = message;
+  el.className = error ? 'bad' : 'muted';
+}
+
+function beGetCredentials() {
+  const pseudo = $('bePseudo').value.trim().toLowerCase();
+  const password = $('bePassword').value;
+
+  if (!/^[a-z0-9_]{3,20}$/.test(pseudo)) {
+    throw new Error('Pseudo invalide : 3 à 20 caractères, lettres, chiffres ou _.');
+  }
+
+  if (password.length < 8) {
+    throw new Error('Le mot de passe doit contenir au moins 8 caractères.');
+  }
+
+  return {
+    pseudo,
+    password,
+    email: pseudo + '@business-empire.invalid'
+  };
+}
+
+async function beAuthenticate(register) {
+  if (!beClient) {
+    beMessage('Connexion au serveur en cours...', true);
+    return;
+  }
+
+  try {
+    const { pseudo, password, email } = beGetCredentials();
+
+    $('beLogin').disabled = true;
+    $('beRegister').disabled = true;
+    beMessage(register ? 'Création du compte...' : 'Connexion...');
+
+    let result;
+
+    if (register) {
+      result = await beClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { pseudo }
+        }
+      });
+
+      if (result.error) throw result.error;
+
+      if (!result.data.session) {
+        throw new Error(
+          'Aucune session reçue. Vérifie que la confirmation e-mail est désactivée dans Supabase.'
+        );
+      }
+
+      beMessage('Compte créé ! Chargement de tes sauvegardes...');
+    } else {
+      result = await beClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (result.error) throw result.error;
+    }
+
+    bePseudo = pseudo;
+    beUser = result.data.user;
+
+    await beLoadCloud();
+
+  } catch (error) {
+    beMessage(error.message || 'Une erreur est survenue.', true);
+  } finally {
+    $('beLogin').disabled = false;
+    $('beRegister').disabled = false;
+  }
+}
+
+/* Affichage protégé par connexion */
+const beOriginalShow = window.show;
+
+window.show = function(id) {
+  if (!beUser && id !== 'auth') {
+    beOriginalShow('home');
+    ['home', 'setup', 'game'].forEach(x => $(x).classList.add('hidden'));
+    $('beAuth').classList.remove('hidden');
+    $('beAccount').classList.add('hidden');
+    return;
+  }
+
+  $('beAuth').classList.toggle('hidden', id !== 'auth');
+  $('beAccount').classList.toggle('hidden', id === 'auth');
+
+  beOriginalShow(id);
+};
+
+function beShowHome() {
+  $('beAccountName').textContent = bePseudo;
+  $('beAccount').classList.remove('hidden');
+  $('beAuth').classList.add('hidden');
+  beOriginalShow('home');
+  renderSlots();
+}
+
+/* Sauvegarde locale + cloud */
+const beOriginalSave = window.save;
+
+window.save = function() {
+  beOriginalSave();
+
+  if (!state || currentSlot === null || !beUser) return;
+
+  clearTimeout(beCloudTimer);
+
+  beCloudTimer = setTimeout(() => {
+    beUploadSlot(currentSlot);
+  }, 2000);
+};
+
+async function beUploadSlot(index) {
+  if (!beUser || !saves[index] || beSyncing) return;
+
+  const snapshot = JSON.parse(JSON.stringify(saves[index]));
+
+  try {
+    beSyncing = true;
+
+    const { error } = await beClient
+      .from('game_saves')
+      .upsert({
+        user_id: beUser.id,
+        slot: index + 1,
+        company_name: snapshot.name || 'Entreprise',
+        game_data: snapshot,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: 'user_id,slot'
+      });
+
+    if (error) throw error;
+
+    $('beSyncStatus').textContent =
+      '☁️ Sauvegarde en ligne synchronisée.';
+  } catch (error) {
+    $('beSyncStatus').textContent =
+      '⚠️ Sauvegarde locale conservée. Synchronisation cloud impossible.';
+    console.error('Erreur sauvegarde cloud:', error);
+  } finally {
+    beSyncing = false;
+  }
+}
+
+async function beLoadCloud() {
+  try {
+    const { data, error } = await beClient
+      .from('game_saves')
+      .select('slot, company_name, game_data, updated_at')
+      .eq('user_id', beUser.id);
+
+    if (error) throw error;
+
+    const cloudSlots = [null, null];
+
+    (data || []).forEach(row => {
+      const index = Number(row.slot) - 1;
+      if (index >= 0 && index <= 1 && row.game_data) {
+        cloudSlots[index] = row.game_data;
+      }
+    });
+
+    for (let i = 0; i < 2; i++) {
+      if (cloudSlots[i]) {
+        saves[i] = cloudSlots[i];
+      } else if (saves[i]) {
+        await beUploadSlot(i);
+      }
+    }
+
+    persist();
+
+    $('beAccountName').textContent = bePseudo;
+    $('beAccount').classList.remove('hidden');
+    $('beAuth').classList.add('hidden');
+
+    beShowHome();
+
+    $('beSyncStatus').textContent =
+      '☁️ Sauvegardes chargées depuis le cloud.';
+  } catch (error) {
+    beMessage(
+      'Impossible de charger les sauvegardes : ' + error.message,
+      true
+    );
+  }
+}
+
+/* Suppression synchronisée */
+const beOriginalDelete = window.deleteSlot;
+
+window.deleteSlot = async function(index) {
+  if (!confirm('Supprimer définitivement cette sauvegarde ?')) return;
+
+  saves[index] = null;
+  persist();
+  renderSlots();
+
+  if (beUser) {
+    const { error } = await beClient
+      .from('game_saves')
+      .delete()
+      .eq('user_id', beUser.id)
+      .eq('slot', index + 1);
+
+    if (error) {
+      $('beSyncStatus').textContent =
+        '⚠️ Suppression locale faite, mais erreur de suppression cloud.';
+      console.error(error);
+    } else {
+      $('beSyncStatus').textContent =
+        'Sauvegarde supprimée sur tous tes appareils.';
+    }
+  }
+};
+
+/* Déconnexion */
+async function beLogout() {
+  if (state) save();
+  stopTimer();
+
+  await beClient.auth.signOut();
+
+  beUser = null;
+  bePseudo = '';
+  state = null;
+  currentSlot = null;
+
+  $('bePassword').value = '';
+  $('bePseudo').value = '';
+
+  $('beAccount').classList.add('hidden');
+  ['home', 'setup', 'game'].forEach(x => $(x).classList.add('hidden'));
+  $('beAuth').classList.remove('hidden');
+
+  beMessage('Tu es déconnecté.');
+}
+
+/* Initialisation Supabase */
+async function beStart() {
+  try {
+    beCreateInterface();
+
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+
+    script.onload = async () => {
+      try {
+        beClient = window.supabase.createClient(
+          BE_SUPABASE_URL,
+          BE_SUPABASE_KEY
+        );
+
+        const { data, error } = await beClient.auth.getSession();
+        if (error) throw error;
+
+        if (data.session) {
+          beUser = data.session.user;
+          bePseudo = data.session.user.user_metadata?.pseudo ||
+            data.session.user.email.split('@')[0];
+
+          await beLoadCloud();
+        } else {
+          ['home', 'setup', 'game'].forEach(x => $(x).classList.add('hidden'));
+          $('beAuth').classList.remove('hidden');
+        }
+      } catch (error) {
+        beMessage('Erreur Supabase : ' + error.message, true);
+      }
+    };
+
+    script.onerror = () => {
+      beMessage('Impossible de charger Supabase. Vérifie ta connexion internet.', true);
+    };
+
+    document.head.appendChild(script);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+/* On conserve les sauvegardes locales existantes */
+beStart();
+</script>
+
 <body>
 <div class="wrap">
 <header class="top">
