@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,85 +7,706 @@
 <title>BUSINESS EMPIRE</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f32;--panel2:#1b2940;--blue:#2878f0;--cyan:#51c7ed;--text:#eef4ff;--muted:#9aabc5;--green:#43d39e;--red:#ff6b75;--line:#2a3a55}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#09111f,#101d31);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:var(--blue);color:white}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#263650;color:#dce8fa}.danger{background:#8e3442}.good{color:var(--green)}.muted{color:var(--muted)}.hidden{display:none!important}
-.wrap{max-width:1120px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:1px;font-size:clamp(23px,4vw,36px)}.brand span{color:var(--cyan)}
-.hero{margin:28px 0;padding:clamp(24px,6vw,58px);border:1px solid #29456b;border-radius:24px;background:radial-gradient(ellipse at 85% 15%,#245a91 0,transparent 42%),linear-gradient(130deg,#142c4b,#101b2d 70%);text-align:center}.hero h1{font-size:clamp(32px,7vw,60px);margin:0 0 10px}.hero p{color:#c1d1e8;max-width:600px;margin:0 auto 24px}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.card h3{margin:0 0 8px}.slot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.field{display:grid;gap:7px;margin:13px 0}.field input,.field select{background:#0d1728;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;width:100%}
-.moneybar{background:linear-gradient(110deg,#1765c9,#17488e);border:1px solid #4b9cff;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:20px 0}.money{font-size:clamp(27px,5vw,42px);font-weight:900}.earn{color:#c6e8ff;font-weight:700}.tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 0 14px}.tabs button{white-space:nowrap;background:#1a2940}.tabs button.active{background:var(--blue)}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#101a2b;border-radius:12px;padding:13px}.stat strong{display:block;font-size:20px}.bigclick{width:100%;min-height:120px;font-size:22px;background:linear-gradient(135deg,#2377e8,#164aa0);margin:8px 0}.actionlist{display:grid;gap:10px}.action{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#101a2b;border:1px solid var(--line);padding:13px;border-radius:12px}.action small{display:block;color:var(--muted)}.log{max-height:210px;overflow:auto;display:grid;gap:8px}.log div{padding:9px 11px;background:#101a2b;border-radius:9px;color:#c5d2e6;font-size:14px}.pill{font-size:12px;background:#253b59;color:#c8dcf8;padding:5px 9px;border-radius:20px}.foot{margin:24px 0;color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.wrap{padding:13px}.moneybar{align-items:flex-start}.tabs{margin-right:-5px}.action{align-items:flex-start}.action button{padding:10px}}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#09111f,#101d31);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:var(--blue);color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#263650;color:#dce8fa}
+.danger{background:#8e3442}
+.good{color:var(--green)}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.wrap{max-width:1120px;margin:auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;font-size:clamp(23px,4vw,36px)}
+.brand span{color:var(--cyan)}
+.hero{margin:28px 0;padding:clamp(24px,6vw,58px);border:1px solid #29456b;border-radius:24px;background:radial-gradient(ellipse at 85% 15%,#245a91 0,transparent 42%),linear-gradient(130deg,#142c4b,#101b2d 70%);text-align:center}
+.hero h1{font-size:clamp(32px,7vw,60px);margin:0 0 10px}
+.hero p{color:#c1d1e8;max-width:600px;margin:0 auto 24px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:0 0 8px}
+.slot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.field{display:grid;gap:7px;margin:13px 0}
+.field input,.field select{background:#0d1728;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;width:100%}
+.moneybar{background:linear-gradient(110deg,#1765c9,#17488e);border:1px solid #4b9cff;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.money{font-size:clamp(27px,5vw,42px);font-weight:900}
+.earn{color:#c6e8ff;font-weight:700}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 0 14px}
+.tabs button{white-space:nowrap;background:#1a2940}
+.tabs button.active{background:var(--blue)}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#101a2b;border-radius:12px;padding:13px}
+.stat strong{display:block;font-size:20px}
+.bigclick{width:100%;min-height:120px;font-size:22px;background:linear-gradient(135deg,#2377e8,#164aa0);margin:8px 0}
+.actionlist{display:grid;gap:10px}
+.action{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#101a2b;border:1px solid var(--line);padding:13px;border-radius:12px;margin:8px 0}
+.action small{display:block;color:var(--muted)}
+.log{max-height:210px;overflow:auto;display:grid;gap:8px}
+.log div{padding:9px 11px;background:#101a2b;border-radius:9px;color:#c5d2e6;font-size:14px}
+.pill{font-size:12px;background:#253b59;color:#c8dcf8;padding:5px 9px;border-radius:20px}
+.foot{margin:24px 0;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.wrap{padding:13px}.moneybar{align-items:flex-start}.tabs{margin-right:-5px}.action{align-items:flex-start;flex-wrap:wrap}.action button{padding:10px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">BUSINESS <span>EMPIRE</span></div><div class="pill" id="headerDate">Nouvelle partie</div></header>
+<header class="top">
+<div class="brand">BUSINESS <span>EMPIRE</span></div>
+<div class="pill" id="headerDate">Nouvelle partie</div>
+</header>
+
 <section id="home">
-  <div class="hero"><h1>Construis ton empire.</h1><p>Pars de 10 000 €, développe ton entreprise, recrute, produis et conquiers de nouvelles villes.</p><button onclick="showSaves()">JOUER</button></div>
-  <h2>Mes entreprises</h2><p class="muted">Deux emplacements de sauvegarde indépendants.</p>
-  <div class="slots" id="slots"></div>
-</section>
-<section id="setup" class="hidden">
-  <div class="card" style="max-width:620px;margin:30px auto"><h2>Créer ton entreprise</h2>
-  <div class="field"><label>Nom de l'entreprise</label><input id="companyName" maxlength="28" placeholder="Ex. Nova Groupe"></div>
-  <div class="field"><label>Secteur d'activité</label><select id="sector"><option value="auto">Automobile</option><option value="food">Restauration</option><option value="realty">Immobilier</option></select></div>
-  <div class="field"><label>Ville de départ</label><select id="city"><option>Paris</option><option>Lyon</option><option>Marseille</option><option>Bordeaux</option><option>Lille</option><option>Toulouse</option><option>Nantes</option><option>Nice</option></select></div>
-  <div class="field"><label>Difficulté</label><select id="difficulty"><option value="easy">Facile</option><option value="normal" selected>Normale</option><option value="hard">Difficile</option></select></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="createCompany()">Créer l'entreprise</button><button class="secondary" onclick="showSaves()">Retour</button></div></div>
-</section>
-<section id="game" class="hidden">
-  <div class="moneybar"><div><div class="muted" id="companyLabel">Mon entreprise</div><div class="money" id="cash">10 000 €</div><div class="earn" id="income">+0 €/min</div></div><div><div class="pill" id="gameDate">Jour 1</div><div style="margin-top:10px"><button class="secondary" onclick="backHome()">Changer de sauvegarde</button></div></div></div>
-  <nav class="tabs" id="tabs">
-    <button class="active" data-tab="dashboard">Accueil</button><button data-tab="company">Entreprise</button><button data-tab="staff">Employés</button><button data-tab="orders">Commandes</button><button data-tab="bank">Banque</button><button data-tab="map">Carte</button><button data-tab="market">Bourse</button>
-  </nav>
-  <main id="panel"></main>
-</section>
-<div class="foot">BUSINESS EMPIRE • Version prototype • Progression enregistrée sur cet appareil</div>
+<div class="hero">
+<h1>Construis ton empire.</h1>
+<p>Pars de 10 000 €, développe ton entreprise, recrute, produis et conquiers de nouvelles villes.</p>
+<button onclick="showSaves()">JOUER</button>
 </div>
+<h2>Mes entreprises</h2>
+<p class="muted">Deux emplacements de sauvegarde indépendants.</p>
+<div class="slots" id="slots"></div>
+</section>
+
+<section id="setup" class="hidden">
+<div class="card" style="max-width:620px;margin:30px auto">
+<h2>Créer ton entreprise</h2>
+<div class="field"><label>Nom de l'entreprise</label><input id="companyName" maxlength="28" placeholder="Ex. Nova Groupe"></div>
+<div class="field"><label>Secteur d'activité</label><select id="sector"><option value="auto">Automobile</option><option value="food">Restauration</option><option value="realty">Immobilier</option></select></div>
+<div class="field"><label>Ville de départ</label><select id="city"><option>Paris</option><option>Lyon</option><option>Marseille</option><option>Bordeaux</option><option>Lille</option><option>Toulouse</option><option>Nantes</option><option>Nice</option></select></div>
+<div class="field"><label>Difficulté</label><select id="difficulty"><option value="easy">Facile</option><option value="normal" selected>Normale</option><option value="hard">Difficile</option></select></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onclick="createCompany()">Créer l'entreprise</button>
+<button class="secondary" onclick="showSaves()">Retour</button>
+</div>
+</div>
+</section>
+
+<section id="game" class="hidden">
+<div class="moneybar">
+<div>
+<div class="muted" id="companyLabel">Mon entreprise</div>
+<div class="money" id="cash">10 000 €</div>
+<div class="earn" id="income">+0 €/min</div>
+</div>
+<div>
+<div class="pill" id="gameDate">Jour 1</div>
+<div style="margin-top:10px"><button class="secondary" onclick="backHome()">Changer de sauvegarde</button></div>
+</div>
+</div>
+
+<nav class="tabs" id="tabs">
+<button class="active" data-tab="dashboard">Accueil</button>
+<button data-tab="company">Entreprise</button>
+<button data-tab="staff">Employés</button>
+<button data-tab="orders">Commandes</button>
+<button data-tab="bank">Banque</button>
+<button data-tab="map">Carte</button>
+<button data-tab="market">Bourse</button>
+</nav>
+<main id="panel"></main>
+</section>
+
+<div class="foot">BUSINESS EMPIRE • Prototype • Progression enregistrée sur cet appareil</div>
+</div>
+
 <script>
 const KEY='businessEmpireSavesV1';
 let saves=[null,null],currentSlot=null,state=null,activeTab='dashboard',lastTick=Date.now(),tickTimer=null;
+
 const $=id=>document.getElementById(id);
-function loadSaves(){try{const x=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(x))saves=[x[0]||null,x[1]||null]}catch(e){}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(saves))}
-function fmt(n){return Math.floor(n).toLocaleString('fr-FR')+' €'}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function show(id){['home','setup','game'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function showSaves(){stopTimer();show('home');renderSlots()}
-function renderSlots(){$('slots').innerHTML=saves.map((s,i)=>`<article class="card"><span class="pill">SAUVEGARDE ${i+1}</span><h3>${s?escapeHtml(s.name):'Emplacement libre'}</h3><p class="muted">${s?escapeHtml(s.sectorName)+' • '+escapeHtml(s.city)+' • '+fmt(s.cash):'Aucune entreprise enregistrée'}</p><div class="slot-actions">${s?`<button onclick="loadSlot(${i})">Continuer</button><button class="danger" onclick="deleteSlot(${i})">Supprimer</button>`:`<button onclick="newSlot(${i})">Créer une entreprise</button>`}</div></article>`).join('')}
-function newSlot(i){currentSlot=i;$('companyName').value='';show('setup')}
-function deleteSlot(i){if(confirm('Supprimer définitivement cette sauvegarde ?')){saves[i]=null;persist();renderSlots()}}
-function createCompany(){let name=$('companyName').value.trim();if(!name){alert('Donne un nom à ton entreprise.');return}
+
+function loadSaves(){
+try{
+const x=JSON.parse(localStorage.getItem(KEY));
+if(Array.isArray(x))saves=[x[0]||null,x[1]||null];
+}catch(e){}
+}
+
+function persist(){
+localStorage.setItem(KEY,JSON.stringify(saves));
+}
+
+function fmt(n){
+return Math.floor(n).toLocaleString('fr-FR')+' €';
+}
+
+function escapeHtml(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function show(id){
+['home','setup','game'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+}
+
+function showSaves(){
+stopTimer();
+show('home');
+renderSlots();
+}
+
+function renderSlots(){
+$('slots').innerHTML=saves.map((s,i)=>`
+<article class="card">
+<span class="pill">SAUVEGARDE ${i+1}</span>
+<h3>${s?escapeHtml(s.name):'Emplacement libre'}</h3>
+<p class="muted">${s?escapeHtml(s.sectorName)+' • '+escapeHtml(s.city)+' • '+fmt(s.cash):'Aucune entreprise enregistrée'}</p>
+<div class="slot-actions">
+${s?`<button onclick="loadSlot(${i})">Continuer</button><button class="danger" onclick="deleteSlot(${i})">Supprimer</button>`:`<button onclick="newSlot(${i})">Créer une entreprise</button>`}
+</div>
+</article>`).join('');
+}
+
+function newSlot(i){
+currentSlot=i;
+$('companyName').value='';
+show('setup');
+}
+
+function deleteSlot(i){
+if(confirm('Supprimer définitivement cette sauvegarde ?')){
+saves[i]=null;
+persist();
+renderSlots();
+}
+}
+
+function createCompany(){
+let name=$('companyName').value.trim();
+if(!name){alert('Donne un nom à ton entreprise.');return;}
+
 const sectors={auto:'Automobile',food:'Restauration',realty:'Immobilier'};
-state={name,sector:$('sector').value,sectorName:sectors[$('sector').value],city:$('city').value,difficulty:$('difficulty').value,cash:10000,clickPower:25,baseIncome:0,day:1,employees:[],buildings:[],orders:[],transactions:[{day:1,label:'Capital de départ',amount:10000}],reputation:50,products:0,lastSaved:Date.now(),market:{bitcoin:30000,change:0}};
-saves[currentSlot]=state;persist();openGame()}
-function loadSlot(i){currentSlot=i;state=saves[i];openGame()}
-function save(){if(state&&currentSlot!==null){state.lastSaved=Date.now();saves[currentSlot]=state;persist()}}
-function openGame(){show('game');activeTab='dashboard';lastTick=Date.now();render();startTimer()}
-function stopTimer(){if(tickTimer)clearInterval(tickTimer);tickTimer=null}
-function startTimer(){stopTimer();tickTimer=setInterval(()=>{if(!state)return;let now=Date.now(),elapsed=Math.min((now-lastTick)/1000,60);lastTick=now;let rate=incomePerSecond();if(rate>0){let gain=rate*elapsed;state.cash+=gain; if(Math.random()<.04)state.transactions.unshift({day:state.day,label:'Revenus d’activité',amount:gain});}renderTop();save()},1000)}
-function incomePerSecond(){return (state.baseIncome+state.employees.reduce((a,e)=>a+e.income,0)+state.buildings.reduce((a,b)=>a+b.income,0))/60}
-function incomePerMinute(){return state.baseIncome+state.employees.reduce((a,e)=>a+e.income,0)+state.buildings.reduce((a,b)=>a+b.income,0)}
-function renderTop(){$('cash').textContent=fmt(state.cash);$('income').textContent='+'+fmt(incomePerMinute())+'/min';$('companyLabel').textContent=state.name+' • '+state.sectorName;$('gameDate').textContent='Jour '+state.day+' • '+state.city;$('headerDate').textContent='Jour '+state.day}
-function render(){renderTop();$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tab===activeTab));renderPanel()}
-$('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b){activeTab=b.dataset.tab;render()}});
-function panel(html){$('panel').innerHTML=html}
-function renderPanel(){if(activeTab==='dashboard')dashboard();if(activeTab==='company')company();if(activeTab==='staff')staff();if(activeTab==='orders')orders();if(activeTab==='bank')bank();if(activeTab==='map')mapTab();if(activeTab==='market')market()}
-function dashboard(){panel(`<div class="layout"><section class="card"><h2>Vue d'ensemble</h2><div class="statgrid"><div class="stat"><span class="muted">Trésorerie</span><strong>${fmt(state.cash)}</strong></div><div class="stat"><span class="muted">Revenus / minute</span><strong class="good">${fmt(incomePerMinute())}</strong></div><div class="stat"><span class="muted">Employés</span><strong>${state.employees.length}</strong></div><div class="stat"><span class="muted">Réputation</span><strong>${state.reputation}/100</strong></div></div><button class="bigclick" onclick="clickEarn()">+ GAGNER DE L'ARGENT<br><small>+${fmt(state.clickPower)} par clic</small></button><p class="muted">Les revenus automatiques continuent pendant que le jeu est ouvert.</p></section><section class="card"><h2>Activité récente</h2><div class="log">${state.transactions.slice(0,8).map(t=>`<div>Jour ${t.day} — ${escapeHtml(t.label)} <b class="${t.amount>=0?'good':''}" style="float:right">${t.amount>=0?'+':''}${fmt(t.amount)}</b></div>`).join('')||'<div>Aucune activité.</div>'}</div><button class="secondary" style="margin-top:12px" onclick="advanceDay()">Terminer la journée</button></section></div>`)}
-function clickEarn(){state.cash+=state.clickPower;state.transactions.unshift({day:state.day,label:'Gain manuel',amount:state.clickPower});save();renderTop();if(activeTab==='dashboard')dashboard()}
-function company(){const buildings=[{id:'shop',name:'Petit local commercial',cost:2500,income:35,desc:'Un premier espace pour accueillir tes clients.'},{id:'office',name:'Bureau',cost:5000,income:70,desc:'Un espace pour organiser ton activité.'},{id:'workshop',name:'Atelier / cuisine',cost:8000,income:120,desc:'Un lieu pour produire et développer ton activité.'}];panel(`<div class="card"><h2>Développer ${escapeHtml(state.name)}</h2><p class="muted">Secteur : ${state.sectorName} • Ville : ${state.city}</p><h3>Investir dans un bâtiment</h3><div class="actionlist">${buildings.map(b=>`<div class="action"><div><b>${b.name}</b><small>${b.desc} +${fmt(b.income)}/min</small><small>Possédés : ${state.buildings.filter(x=>x.id===b.id).length}</small></div><button ${state.cash<b.cost?'disabled':''} onclick="buyBuilding('${b.id}')">${fmt(b.cost)}</button></div>`).join('')}</div><h3 style="margin-top:22px">Tes bâtiments</h3>${state.buildings.length?state.buildings.map(b=>`<div class="action"><div><b>${b.name}</b><small>Revenus : +${fmt(b.income)}/min</small></div><span class="pill">Actif</span></div>`).join(''):'<p class="muted">Tu ne possèdes pas encore de bâtiment.</p>'}</div>`)}
-function buyBuilding(id){let data={shop:['Petit local commercial',2500,35],office:['Bureau',5000,70],workshop:['Atelier / cuisine',8000,120]}[id];if(state.cash<data[1])return;state.cash-=data[1];state.buildings.push({id,name:data[0],income:data[2]});state.transactions.unshift({day:state.day,label:'Achat : '+data[0],amount:-data[1]});save();render()}
-function staff(){const jobs=[{id:'sales',name:'Commercial',cost:1200,salary:180,income:65,desc:'Développe les ventes.'},{id:'worker',name:'Employé de production',cost:900,salary:140,income:45,desc:'Aide à produire et servir.'},{id:'accountant',name:'Comptable',cost:1600,salary:220,income:55,desc:'Améliore le suivi financier.'},{id:'manager',name:'Directeur',cost:3000,salary:400,income:110,desc:'Coordonne l’activité.'}];panel(`<div class="card"><h2>Gestion des employés</h2><p class="muted">Recrutement et salaires simplifiés dans cette première version.</p><div class="actionlist">${jobs.map(j=>`<div class="action"><div><b>${j.name}</b><small>${j.desc} Salaire : ${fmt(j.salary)}/jour • Contribution : +${fmt(j.income)}/min</small></div><button ${state.cash<j.cost?'disabled':''} onclick="hire('${j.id}')">Recruter ${fmt(j.cost)}</button></div>`).join('')}</div><h3 style="margin-top:22px">Équipe actuelle</h3>${state.employees.length?state.employees.map((e,i)=>`<div class="action"><div><b>${e.name}</b><small>Salaire : ${fmt(e.salary)}/jour • +${fmt(e.income)}/min</small></div><button class="danger" onclick="fireEmployee(${i})">Licencier</button></div>`).join(''):'<p class="muted">Aucun employé recruté.</p>'}</div>`)}
-function hire(id){let j={sales:['Commercial',1200,180,65],worker:['Employé de production',900,140,45],accountant:['Comptable',1600,220,55],manager:['Directeur',3000,400,110]}[id];if(state.cash<j[1])return;state.cash-=j[1];state.employees.push({name:j[0],salary:j[2],income:j[3]});state.transactions.unshift({day:state.day,label:'Recrutement : '+j[0],amount:-j[1]});save();render()}
-function fireEmployee(i){if(confirm('Licencier cet employé ?')){let e=state.employees.splice(i,1)[0];state.transactions.unshift({day:state.day,label:'Départ : '+e.name,amount:0});save();render()}}
-function orders(){panel(`<div class="card"><h2>Commandes clients</h2><p class="muted">Les commandes évoluées seront ajoutées dans une prochaine version. Voici un premier contrat simple.</p><div class="action"><div><b>Commande locale</b><small>Prestation client • Livraison sous 2 jours • Récompense : 1 800 €</small></div><button ${state.cash<0?'disabled':''} onclick="acceptOrder()">Accepter</button></div><h3 style="margin-top:20px">Contrats en cours</h3>${state.orders.length?state.orders.map((o,i)=>`<div class="action"><div><b>${escapeHtml(o.name)}</b><small>Jour de livraison : ${o.due}</small></div><span class="pill">En cours</span></div>`).join(''):'<p class="muted">Aucun contrat en cours.</p>'}</div>`)}
-function acceptOrder(){state.orders.push({name:'Commande locale',due:state.day+2,reward:1800});state.transactions.unshift({day:state.day,label:'Commande acceptée',amount:0});save();render()}
-function bank(){panel(`<div class="layout"><section class="card"><h2>Comptes de l'entreprise</h2><div class="stat"><span class="muted">Solde disponible</span><strong>${fmt(state.cash)}</strong></div><p class="muted">Les prêts bancaires et les impôts progressifs seront ajoutés dans une prochaine mise à jour.</p><h3>Relevé bancaire</h3><div class="log">${state.transactions.slice(0,30).map(t=>`<div>J${t.day} — ${escapeHtml(t.label)} <b style="float:right;color:${t.amount<0?'#ff8b91':'#43d39e'}">${t.amount>=0?'+':''}${fmt(t.amount)}</b></div>`).join('')}</div></section><section class="card"><h2>Résumé financier</h2><div class="statgrid"><div class="stat"><span class="muted">Revenus / min</span><strong>${fmt(incomePerMinute())}</strong></div><div class="stat"><span class="muted">Dépenses salariales / jour</span><strong>${fmt(state.employees.reduce((a,e)=>a+e.salary,0))}</strong></div></div><p class="muted">Prototype : les salaires sont affichés, leur prélèvement automatique sera intégré au système de journées.</p></section></div>`)}
-function mapTab(){let cities=['Paris','Lyon','Marseille','Bordeaux','Lille','Toulouse','Nantes','Nice'];panel(`<div class="card"><h2>Carte des villes</h2><p class="muted">Choisis une ville pour préparer une future implantation. Tu peux changer de ville principale gratuitement dans cette version prototype.</p><div class="slots">${cities.map(c=>`<div class="action"><div><b>${c}</b><small>${c===state.city?'Ville actuelle':'Nouvelle implantation'}</small></div><button class="${c===state.city?'secondary':''}" ${c===state.city?'disabled':''} onclick="changeCity('${c}')">${c===state.city?'Actuelle':'Choisir'}</button></div>`).join('')}</div></div>`)}
-function changeCity(c){state.city=c;state.transactions.unshift({day:state.day,label:'Implantation à '+c,amount:0});save();render()}
-function market(){panel(`<div class="card"><h2>Bourse virtuelle</h2><p class="muted">Marché fictif, sans argent réel. Les cours simulés seront développés davantage plus tard.</p><div class="action"><div><b>Bitcoin (BTC)</b><small>Cours virtuel indicatif</small></div><div style="text-align:right"><b>${fmt(state.market.bitcoin)}</b><small class="${state.market.change>=0?'good':''}">${state.market.change>=0?'+':''}${state.market.change.toFixed(2)} %</small></div></div><p class="muted">Achat et vente désactivés dans cette première version.</p></div>`)}
-function advanceDay(){state.day++;let wages=state.employees.reduce((a,e)=>a+e.salary,0);if(wages){state.cash-=wages;state.transactions.unshift({day:state.day,label:'Salaires de la journée',amount:-wages})}state.orders=state.orders.filter(o=>{if(o.due<=state.day){state.cash+=o.reward;state.transactions.unshift({day:state.day,label:'Commande livrée',amount:o.reward});return false}return true});state.market.change=(Math.random()*6-3);state.market.bitcoin=Math.max(1000,state.market.bitcoin*(1+state.market.change/100));state.reputation=Math.max(0,Math.min(100,state.reputation+(Math.random()>.5?1:-1)));save();render()}
-function backHome(){save();showSaves()}
+
+state={
+name,
+sector:$('sector').value,
+sectorName:sectors[$('sector').value],
+city:$('city').value,
+difficulty:$('difficulty').value,
+cash:10000,
+clickPower:25,
+baseIncome:0,
+day:1,
+employees:[],
+buildings:[],
+orders:[],
+loans:[],
+totalTaxes:0,
+transactions:[{day:1,label:'Capital de départ',amount:10000}],
+reputation:50,
+products:0,
+lastSaved:Date.now(),
+market:{bitcoin:30000,change:0}
+};
+
+saves[currentSlot]=state;
+persist();
+openGame();
+}
+
+function loadSlot(i){
+currentSlot=i;
+state=saves[i];
+if(!state.loans)state.loans=[];
+if(!state.totalTaxes)state.totalTaxes=0;
+openGame();
+}
+
+function save(){
+if(state&&currentSlot!==null){
+state.lastSaved=Date.now();
+saves[currentSlot]=state;
+persist();
+}
+}
+
+function openGame(){
+show('game');
+activeTab='dashboard';
+lastTick=Date.now();
+render();
+startTimer();
+}
+
+function stopTimer(){
+if(tickTimer)clearInterval(tickTimer);
+tickTimer=null;
+}
+
+function startTimer(){
+stopTimer();
+tickTimer=setInterval(()=>{
+if(!state)return;
+let now=Date.now();
+let elapsed=Math.min((now-lastTick)/1000,60);
+lastTick=now;
+let rate=incomePerSecond();
+if(rate>0){
+let gain=rate*elapsed;
+state.cash+=gain;
+if(Math.random()<.04){
+state.transactions.unshift({day:state.day,label:'Revenus d’activité',amount:gain});
+}
+}
+renderTop();
+save();
+},1000);
+}
+
+function incomePerSecond(){
+return (state.baseIncome+
+state.employees.reduce((a,e)=>a+e.income,0)+
+state.buildings.reduce((a,b)=>a+b.income,0))/60;
+}
+
+function incomePerMinute(){
+return state.baseIncome+
+state.employees.reduce((a,e)=>a+e.income,0)+
+state.buildings.reduce((a,b)=>a+b.income,0);
+}
+
+function renderTop(){
+$('cash').textContent=fmt(state.cash);
+$('income').textContent='+'+fmt(incomePerMinute())+'/min';
+$('companyLabel').textContent=state.name+' • '+state.sectorName;
+$('gameDate').textContent='Jour '+state.day+' • '+state.city;
+$('headerDate').textContent='Jour '+state.day;
+}
+
+function render(){
+renderTop();
+$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tab===activeTab));
+renderPanel();
+}
+
+$('tabs').addEventListener('click',e=>{
+let b=e.target.closest('button[data-tab]');
+if(b){activeTab=b.dataset.tab;render();}
+});
+
+function panel(html){
+$('panel').innerHTML=html;
+}
+
+function renderPanel(){
+if(activeTab==='dashboard')dashboard();
+if(activeTab==='company')company();
+if(activeTab==='staff')staff();
+if(activeTab==='orders')orders();
+if(activeTab==='bank')bank();
+if(activeTab==='map')mapTab();
+if(activeTab==='market')market();
+}
+
+function dashboard(){
+panel(`
+<div class="layout">
+<section class="card">
+<h2>Vue d'ensemble</h2>
+<div class="statgrid">
+<div class="stat"><span class="muted">Trésorerie</span><strong>${fmt(state.cash)}</strong></div>
+<div class="stat"><span class="muted">Revenus / minute</span><strong class="good">${fmt(incomePerMinute())}</strong></div>
+<div class="stat"><span class="muted">Employés</span><strong>${state.employees.length}</strong></div>
+<div class="stat"><span class="muted">Réputation</span><strong>${state.reputation}/100</strong></div>
+</div>
+<button class="bigclick" onclick="clickEarn()">+ GAGNER DE L'ARGENT<br><small>+${fmt(state.clickPower)} par clic</small></button>
+<p class="muted">Les revenus automatiques continuent pendant que le jeu est ouvert.</p>
+</section>
+<section class="card">
+<h2>Activité récente</h2>
+<div class="log">
+${state.transactions.slice(0,8).map(t=>`<div>Jour ${t.day} — ${escapeHtml(t.label)} <b class="${t.amount>=0?'good':''}" style="float:right">${t.amount>=0?'+':''}${fmt(t.amount)}</b></div>`).join('')||'<div>Aucune activité.</div>'}
+</div>
+<button class="secondary" style="margin-top:12px" onclick="advanceDay()">Terminer la journée</button>
+</section>
+</div>`);
+}
+
+function clickEarn(){
+state.cash+=state.clickPower;
+state.transactions.unshift({day:state.day,label:'Gain manuel',amount:state.clickPower});
+save();
+renderTop();
+if(activeTab==='dashboard')dashboard();
+}
+
+function company(){
+const buildings=[
+{id:'shop',name:'Petit local commercial',cost:2500,income:35,desc:'Un premier espace pour accueillir tes clients.'},
+{id:'office',name:'Bureau',cost:5000,income:70,desc:'Un espace pour organiser ton activité.'},
+{id:'workshop',name:'Atelier / cuisine',cost:8000,income:120,desc:'Un lieu pour produire et développer ton activité.'}
+];
+
+panel(`
+<div class="card">
+<h2>Développer ${escapeHtml(state.name)}</h2>
+<p class="muted">Secteur : ${state.sectorName} • Ville : ${state.city}</p>
+<h3>Investir dans un bâtiment</h3>
+<div class="actionlist">
+${buildings.map(b=>`
+<div class="action">
+<div><b>${b.name}</b><small>${b.desc} +${fmt(b.income)}/min</small><small>Possédés : ${state.buildings.filter(x=>x.id===b.id).length}</small></div>
+<button ${state.cash<b.cost?'disabled':''} onclick="buyBuilding('${b.id}')">${fmt(b.cost)}</button>
+</div>`).join('')}
+</div>
+<h3 style="margin-top:22px">Tes bâtiments</h3>
+${state.buildings.length?state.buildings.map(b=>`
+<div class="action"><div><b>${b.name}</b><small>Revenus : +${fmt(b.income)}/min</small></div><span class="pill">Actif</span></div>`).join(''):'<p class="muted">Tu ne possèdes pas encore de bâtiment.</p>'}
+</div>`);
+}
+
+function buyBuilding(id){
+let data={
+shop:['Petit local commercial',2500,35],
+office:['Bureau',5000,70],
+workshop:['Atelier / cuisine',8000,120]
+}[id];
+if(state.cash<data[1])return;
+state.cash-=data[1];
+state.buildings.push({id,name:data[0],income:data[2]});
+state.transactions.unshift({day:state.day,label:'Achat : '+data[0],amount:-data[1]});
+save();
+render();
+}
+
+function staff(){
+const jobs=[
+{id:'sales',name:'Commercial',cost:1200,salary:180,income:65,desc:'Développe les ventes.'},
+{id:'worker',name:'Employé de production',cost:900,salary:140,income:45,desc:'Aide à produire et servir.'},
+{id:'accountant',name:'Comptable',cost:1600,salary:220,income:55,desc:'Améliore le suivi financier.'},
+{id:'manager',name:'Directeur',cost:3000,salary:400,income:110,desc:'Coordonne l’activité.'}
+];
+
+panel(`
+<div class="card">
+<h2>Gestion des employés</h2>
+<p class="muted">Recrutement et salaires simplifiés.</p>
+<div class="actionlist">
+${jobs.map(j=>`
+<div class="action">
+<div><b>${j.name}</b><small>${j.desc} Salaire : ${fmt(j.salary)}/jour • Contribution : +${fmt(j.income)}/min</small></div>
+<button ${state.cash<j.cost?'disabled':''} onclick="hire('${j.id}')">Recruter ${fmt(j.cost)}</button>
+</div>`).join('')}
+</div>
+<h3 style="margin-top:22px">Équipe actuelle</h3>
+${state.employees.length?state.employees.map((e,i)=>`
+<div class="action">
+<div><b>${e.name}</b><small>Salaire : ${fmt(e.salary)}/jour • +${fmt(e.income)}/min</small></div>
+<button class="danger" onclick="fireEmployee(${i})">Licencier</button>
+</div>`).join(''):'<p class="muted">Aucun employé recruté.</p>'}
+</div>`);
+}
+
+function hire(id){
+let j={
+sales:['Commercial',1200,180,65],
+worker:['Employé de production',900,140,45],
+accountant:['Comptable',1600,220,55],
+manager:['Directeur',3000,400,110]
+}[id];
+if(state.cash<j[1])return;
+state.cash-=j[1];
+state.employees.push({name:j[0],salary:j[2],income:j[3]});
+state.transactions.unshift({day:state.day,label:'Recrutement : '+j[0],amount:-j[1]});
+save();
+render();
+}
+
+function fireEmployee(i){
+if(confirm('Licencier cet employé ?')){
+let e=state.employees.splice(i,1)[0];
+state.transactions.unshift({day:state.day,label:'Départ : '+e.name,amount:0});
+save();
+render();
+}
+}
+
+function orders(){
+panel(`
+<div class="card">
+<h2>Commandes clients</h2>
+<p class="muted">Les commandes évoluées seront ajoutées dans une prochaine version. Voici un premier contrat simple.</p>
+<div class="action">
+<div><b>Commande locale</b><small>Prestation client • Livraison sous 2 jours • Récompense : 1 800 €</small></div>
+<button onclick="acceptOrder()">Accepter</button>
+</div>
+<h3 style="margin-top:20px">Contrats en cours</h3>
+${state.orders.length?state.orders.map(o=>`
+<div class="action"><div><b>${escapeHtml(o.name)}</b><small>Jour de livraison : ${o.due}</small></div><span class="pill">En cours</span></div>`).join(''):'<p class="muted">Aucun contrat en cours.</p>'}
+</div>`);
+}
+
+function acceptOrder(){
+state.orders.push({name:'Commande locale',due:state.day+2,reward:1800});
+state.transactions.unshift({day:state.day,label:'Commande acceptée',amount:0});
+save();
+render();
+}
+
+/* BANQUE : PRÊTS ET REMBOURSEMENTS */
+
+function takeLoan(amount){
+if(!state.loans)state.loans=[];
+
+if(state.loans.length>=3){
+alert('Tu as déjà 3 prêts en cours.');
+return;
+}
+
+let interest=Math.round(amount*0.08);
+let total=amount+interest;
+
+state.cash+=amount;
+state.loans.push({
+amount:amount,
+remaining:total,
+interest:interest,
+day:state.day
+});
+
+state.transactions.unshift({
+day:state.day,
+label:'Prêt bancaire reçu',
+amount:amount
+});
+
+save();
+render();
+}
+
+function repayLoan(index,amount){
+const loan=state.loans[index];
+if(!loan)return;
+
+const payment=Math.min(amount,loan.remaining);
+
+if(state.cash<payment){
+alert("Tu n'as pas assez d'argent.");
+return;
+}
+
+state.cash-=payment;
+loan.remaining-=payment;
+
+state.transactions.unshift({
+day:state.day,
+label:'Remboursement du prêt',
+amount:-payment
+});
+
+if(loan.remaining<=0){
+state.loans.splice(index,1);
+alert('Prêt entièrement remboursé !');
+}
+
+save();
+render();
+}
+
+/* IMPÔTS PROGRESSIFS */
+
+function calculateTax(){
+const fortune=Math.max(0,state.cash);
+let rate=0.02;
+
+if(fortune>=50000)rate=0.04;
+if(fortune>=150000)rate=0.06;
+if(fortune>=500000)rate=0.08;
+if(fortune>=1000000)rate=0.10;
+
+const dailyRevenue=incomePerMinute()*60;
+return Math.min(state.cash,Math.round(dailyRevenue*rate));
+}
+
+function bank(){
+if(!state.loans)state.loans=[];
+if(!state.totalTaxes)state.totalTaxes=0;
+
+let totalDebt=state.loans.reduce((a,l)=>a+l.remaining,0);
+
+panel(`
+<div class="layout">
+
+<section class="card">
+<h2>🏦 Banque de l'entreprise</h2>
+
+<div class="stat">
+<span class="muted">Argent disponible</span>
+<strong>${fmt(state.cash)}</strong>
+</div>
+
+<div class="stat" style="margin-top:10px">
+<span class="muted">Total des dettes</span>
+<strong>${fmt(totalDebt)}</strong>
+</div>
+
+<h3>Demander un prêt</h3>
+<p class="muted">Chaque prêt comprend 8 % d'intérêts. Maximum 3 prêts en cours.</p>
+
+<div class="action">
+<div><b>Petit prêt</b><small>3 000 € • Total à rembourser : 3 240 €</small></div>
+<button ${state.loans.length>=3?'disabled':''} onclick="takeLoan(3000)">Emprunter</button>
+</div>
+
+<div class="action">
+<div><b>Prêt moyen</b><small>8 000 € • Total à rembourser : 8 640 €</small></div>
+<button ${state.loans.length>=3?'disabled':''} onclick="takeLoan(8000)">Emprunter</button>
+</div>
+
+<div class="action">
+<div><b>Grand prêt</b><small>20 000 € • Total à rembourser : 21 600 €</small></div>
+<button ${state.loans.length>=3?'disabled':''} onclick="takeLoan(20000)">Emprunter</button>
+</div>
+
+<h3 style="margin-top:22px">Mes prêts en cours</h3>
+
+${state.loans.length?state.loans.map((loan,i)=>`
+<div class="card" style="margin:10px 0;padding:14px">
+<b>Prêt de ${fmt(loan.amount)}</b>
+<p class="muted">Reste à rembourser : ${fmt(loan.remaining)}</p>
+<p class="muted">Intérêts : ${fmt(loan.interest)}</p>
+<div class="slot-actions">
+<button onclick="repayLoan(${i},500)">Rembourser 500 €</button>
+<button class="secondary" onclick="repayLoan(${i},${loan.remaining})">Tout rembourser</button>
+</div>
+</div>`).join(''):'<p class="muted">Aucun prêt en cours.</p>'}
+
+</section>
+
+<section class="card">
+<h2>📊 Impôts et finances</h2>
+
+<div class="stat">
+<span class="muted">Impôts payés au total</span>
+<strong>${fmt(state.totalTaxes)}</strong>
+</div>
+
+<p class="muted">Le taux augmente selon la trésorerie de ton entreprise.</p>
+
+<div class="action"><div><b>Fortune inférieure à 50 000 €</b><small>2 %</small></div></div>
+<div class="action"><div><b>Fortune de 50 000 € à 149 999 €</b><small>4 %</small></div></div>
+<div class="action"><div><b>Fortune de 150 000 € à 499 999 €</b><small>6 %</small></div></div>
+<div class="action"><div><b>Fortune de 500 000 € à 999 999 €</b><small>8 %</small></div></div>
+<div class="action"><div><b>Fortune supérieure à 1 000 000 €</b><small>10 % maximum</small></div></div>
+
+<h3>Relevé bancaire</h3>
+<div class="log">
+${state.transactions.slice(0,30).map(t=>`
+<div>
+J${t.day} — ${escapeHtml(t.label)}
+<b style="float:right;color:${t.amount<0?'#ff8b91':'#43d39e'}">${t.amount>=0?'+':''}${fmt(t.amount)}</b>
+</div>`).join('')}
+</div>
+</section>
+
+</div>`);
+}
+
+function mapTab(){
+let cities=['Paris','Lyon','Marseille','Bordeaux','Lille','Toulouse','Nantes','Nice'];
+
+panel(`
+<div class="card">
+<h2>Carte des villes</h2>
+<p class="muted">Choisis une ville pour préparer une future implantation. Tu peux changer de ville principale gratuitement dans cette version prototype.</p>
+<div class="slots">
+${cities.map(c=>`
+<div class="action">
+<div><b>${c}</b><small>${c===state.city?'Ville actuelle':'Nouvelle implantation'}</small></div>
+<button class="${c===state.city?'secondary':''}" ${c===state.city?'disabled':''} onclick="changeCity('${c}')">${c===state.city?'Actuelle':'Choisir'}</button>
+</div>`).join('')}
+</div>
+</div>`);
+}
+
+function changeCity(c){
+state.city=c;
+state.transactions.unshift({day:state.day,label:'Implantation à '+c,amount:0});
+save();
+render();
+}
+
+function market(){
+panel(`
+<div class="card">
+<h2>Bourse virtuelle</h2>
+<p class="muted">Marché fictif, sans argent réel. Les cours simulés changent chaque journée.</p>
+<div class="action">
+<div><b>Bitcoin (BTC)</b><small>Cours virtuel indicatif</small></div>
+<div style="text-align:right">
+<b>${fmt(state.market.bitcoin)}</b>
+<small class="${state.market.change>=0?'good':''}">${state.market.change>=0?'+':''}${state.market.change.toFixed(2)} %</small>
+</div>
+</div>
+<p class="muted">Achat et vente désactivés dans cette première version.</p>
+</div>`);
+}
+
+function advanceDay(){
+state.day++;
+
+let wages=state.employees.reduce((a,e)=>a+e.salary,0);
+
+if(wages){
+state.cash-=wages;
+state.transactions.unshift({
+day:state.day,
+label:'Salaires de la journée',
+amount:-wages
+});
+}
+
+state.orders=state.orders.filter(o=>{
+if(o.due<=state.day){
+state.cash+=o.reward;
+state.transactions.unshift({
+day:state.day,
+label:'Commande livrée',
+amount:o.reward
+});
+return false;
+}
+return true;
+});
+
+const tax=calculateTax();
+
+if(tax>0){
+state.cash-=tax;
+state.totalTaxes=(state.totalTaxes||0)+tax;
+
+state.transactions.unshift({
+day:state.day,
+label:'Impôts de la journée',
+amount:-tax
+});
+}
+
+state.market.change=(Math.random()*6-3);
+state.market.bitcoin=Math.max(
+1000,
+state.market.bitcoin*(1+state.market.change/100)
+);
+
+state.reputation=Math.max(
+0,
+Math.min(100,state.reputation+(Math.random()>.5?1:-1))
+);
+
+save();
+render();
+}
+
+function backHome(){
+save();
+showSaves();
+}
+
 window.addEventListener('beforeunload',save);
-loadSaves();renderSlots();
+
+loadSaves();
+renderSlots();
 </script>
 </body>
 </html>
